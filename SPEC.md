@@ -92,7 +92,7 @@ The two more expensive probes only run when they matter: the camera check only w
 
 ### 6.2 Gentle mode (default)
 
-1. A small non-activating panel appears at the top center, just under the menu bar: "Your eyes could use some distance and a few blinks", with a **Skip** button. It never takes keyboard focus.
+1. A small non-activating panel appears at the top-left corner, over the menu bar: "Your eyes could use some distance and a few blinks", with a **Skip** button. It never takes keyboard focus.
 2. The countdown runs only while there's no keyboard or mouse input, counting from when the panel appeared. Any input restarts it. The panel shows "Νοῦς ὑγιὴς ἐν σώματι ὑγιεῖ · N" ("a healthy mind in a healthy body") in Palatino, since the system font lacks polytonic Greek.
 3. At zero, the "Glass" sound plays, the panel fades out, and `taken` is logged.
 4. **Skip** waits a full cycle.

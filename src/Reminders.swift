@@ -33,7 +33,14 @@ func smallButton(_ title: String, target: AnyObject, action: Selector) -> NSButt
     return button
 }
 
-/// Small pill at the top center, just under the menu bar, sized to fit its
+/// Panel that can sit over the menu bar without AppKit pushing it below.
+private final class TopPanel: NSPanel {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
+        frameRect
+    }
+}
+
+/// Small pill at the top-left corner over the menu bar, sized to fit its
 /// contents. Non-activating, so it never steals focus from what you're typing.
 func topPanel(views: [NSView]) -> NSPanel {
     let row = NSStackView(views: views)
@@ -42,7 +49,7 @@ func topPanel(views: [NSView]) -> NSPanel {
     let height = fitting.height + 12
     let size = NSSize(width: fitting.width + height, height: height)
 
-    let panel = NSPanel(
+    let panel = TopPanel(
         contentRect: NSRect(origin: .zero, size: size),
         styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
 
@@ -63,11 +70,11 @@ func topPanel(views: [NSView]) -> NSPanel {
     panel.backgroundColor = .clear
     panel.isOpaque = false
     panel.hasShadow = true
-    panel.level = .floating
+    panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
     panel.hidesOnDeactivate = false
     panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-    if let screen = NSScreen.main?.visibleFrame {
-        panel.setFrameOrigin(NSPoint(x: screen.midX - size.width / 2, y: screen.maxY - size.height - 8))
+    if let screen = NSScreen.main?.frame {
+        panel.setFrameOrigin(NSPoint(x: screen.minX + 4, y: screen.maxY - size.height - 4))
     }
     return panel
 }
