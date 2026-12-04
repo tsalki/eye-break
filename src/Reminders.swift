@@ -73,8 +73,11 @@ func topPanel(views: [NSView]) -> NSPanel {
     panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
     panel.hidesOnDeactivate = false
     panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-    if let screen = NSScreen.main?.frame {
-        panel.setFrameOrigin(NSPoint(x: screen.minX + 4, y: screen.maxY - size.height - 4))
+    let screen = NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) }
+        ?? NSScreen.main
+        ?? NSScreen.screens.first
+    if let frame = screen?.frame {
+        panel.setFrameOrigin(NSPoint(x: frame.minX + 4, y: frame.maxY - size.height - 4))
     }
     return panel
 }

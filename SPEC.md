@@ -157,7 +157,6 @@ Enabled by changing the default `mode` in `src/Settings.swift` to `.strict`, or 
 - **Any app using the camera** holds breaks, not just call apps.
 - **Focus modes** aren't detected. Detecting the active Focus needs Full Disk Access and an undocumented file.
 - **Strict-mode snooze allowance** is kept in memory and resets when the app restarts.
-- **The reminder panel** appears on the main screen only.
 
 ## 9. Configuration
 
